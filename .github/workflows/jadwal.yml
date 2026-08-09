@@ -1,0 +1,31 @@
+name: FB Posting Otomatis
+run-name: 🤖 Posting Produk ke Facebook
+
+on:
+  schedule:
+    # ⏰ Setiap hari PUKUL 07.00 PAGI WIB
+    # Ingat: GitHub pakai waktu UTC → 07.00 WIB = 00.00 UTC
+    - cron: '0 0 * * *'
+  workflow_dispatch:  # Bisa dijalankan manual dari GitHub
+
+jobs:
+  posting:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Ambil Kode
+        uses: actions/checkout@v4
+
+      - name: 🐍 Pasang Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 📦 Pasang Library
+        run: pip install requests
+
+      - name: 🚀 Jalankan Bot
+        env:
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+        run: python fb_post.py
+        
